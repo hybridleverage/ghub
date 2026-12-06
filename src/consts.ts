@@ -9,7 +9,7 @@ export const SITE = {
   // Consultation booking (Calendly, connected to brightviewagencyllc@gmail.com).
   calendlyUrl: 'https://calendly.com/brightviewagency',
   // Consultation requests (Formspree today; switch to Neo's lead endpoint later).
-  formAction: 'https://formspree.io/f/xyzwvqpk',
+  formAction: 'https://api.brightviewagency.com/webhooks/lead',
   serviceArea: 'Maryland, DC and Virginia, with remote setup nationwide',
   year: 2026,
 };
