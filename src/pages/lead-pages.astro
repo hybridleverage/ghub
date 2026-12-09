@@ -69,7 +69,7 @@ const included = [
     <div class="container narrow">
       <h2 class="section-title">Tell us about your business</h2>
       <p class="muted" style="margin-bottom:1.5rem">Takes about five minutes. We'll review it and call you to confirm your market and pricing.</p>
-      <form class="lead-form" action={SITE.formAction} method="POST">
+      <form id="intake-form" class="lead-form" action={SITE.formAction} method="POST">
         <input type="hidden" name="form_type" value="lead_page_rental" />
         <input type="hidden" name="_subject" value="New lead page rental inquiry" />
         <input type="hidden" name="_next" value={SITE.url + '/thanks'} />
@@ -173,4 +173,38 @@ const included = [
       <details><summary>Is there a contract?</summary><p>We'll walk you through the terms when we call, including how to change payment options or stop.</p></details>
     </div>
   </section>
+  <script is:inline>
+    (function () {
+      var f = document.getElementById('intake-form');
+      if (!f || !window.fetch) return;
+      var sending = false;
+      f.addEventListener('submit', function (ev) {
+        if (sending) return;
+        ev.preventDefault();
+        if (!f.reportValidity()) return;
+        var fd = new FormData(f), d = {};
+        fd.forEach(function (v, k) { d[k] = typeof v === 'string' ? v.trim() : ''; });
+        var parts = (d.name || '').split(/\s+/);
+        var q = new URLSearchParams(location.search);
+        var body = {
+          site: 'brightview-intake', first: parts.shift() || '', last: parts.join(' '),
+          phone: d.phone, email: d.email, company: d._gotcha || '', business: d.company,
+          website: d.website, years_in_business: d.years_in_business, trade: d.trade,
+          service_area: d.service_area, services: d.services, weekly_capacity: d.weekly_capacity,
+          hours: d.hours, transfer_number: d.transfer_number, lead_delivery: d.lead_delivery,
+          payment_preference: d.payment_preference, license: d.license, insured: d.insured,
+          free_estimates: d.free_estimates, same_day: d.same_day, message: d.message,
+          consent: d.sms_consent === 'yes',
+          source: { utm_source: q.get('utm_source') || '', utm_medium: q.get('utm_medium') || '',
+                    utm_campaign: q.get('utm_campaign') || '', gclid: q.get('gclid') || '',
+                    referrer: document.referrer || '', landing: location.href }
+        };
+        var btn = f.querySelector('button[type=submit]');
+        if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
+        fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+          .then(function (r) { if (!r.ok) throw new Error(r.status); location.href = '/thanks'; })
+          .catch(function () { sending = true; f.submit(); });
+      });
+    })();
+  </script>
 </Base>
