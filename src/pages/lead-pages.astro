@@ -1,0 +1,176 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { SITE } from '../consts';
+
+// Markets with a live page. Add one when a new page goes live.
+const markets = [
+  { trade: 'Junk removal', area: 'Silver Spring, MD', url: 'https://silverspringjunkremoval.com', status: 'Live, open to rent' },
+];
+
+const included = [
+  ['home', 'A page built for your trade and town', 'A fast, mobile-first local page that Brightview owns, hosts and keeps up to date.'],
+  ['phone', 'Its own tracked local number', 'Every call and form request is logged with where it came from, so you see exactly what the page produced.'],
+  ['message', 'Neo answers every call, 24/7', 'Neo picks up, collects the job details and passes the lead to you right away, by call transfer, text or email.'],
+  ['chart', 'Ads and reporting handled', 'We run the advertising for the page and send you a simple report of calls, requests and booked jobs.'],
+];
+---
+<Base title="Rent a lead page" description="Brightview builds and owns local lead pages for home-service trades. Rent the page for your trade and area: Neo answers every call and sends you the lead. Monthly rental or pay per lead.">
+  <div class="page-head">
+    <div class="badge"><span class="dot"></span>Lead pages</div>
+    <h1>Get the calls. Skip the marketing.</h1>
+    <p>Brightview builds and owns local lead pages for home-service trades. Rent the page for your trade and area and the leads come to you, answered around the clock by Neo.</p>
+  </div>
+
+  <section style="padding-top:1rem">
+    <div class="container grid">
+      {included.map(([icon, t, p]) => (
+        <div class="card"><div class="icon-tile"><Icon name={icon} /></div><h3>{t}</h3><p>{p}</p></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="container narrow">
+      <h2 class="section-title">How it works</h2>
+      <ol class="steps-list">
+        <li><strong>Tell us about your business.</strong> Fill out the form below: your trade, service area and how you want leads delivered.</li>
+        <li><strong>We confirm your market.</strong> One business per trade per area, so you never share the page's leads with a competitor.</li>
+        <li><strong>We set up the page with your details.</strong> Your number to receive transfers, your hours, and only the facts you can back up, such as a license number or reviews you've earned.</li>
+        <li><strong>Leads start coming in.</strong> Neo answers, takes the details and sends each lead to you. You call back and win the job.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="container narrow">
+      <h2 class="section-title">Two ways to pay</h2>
+      <div class="grid-2">
+        <div class="card"><h3>Monthly rental</h3><p>A flat monthly fee for the page and every lead it produces in your area. Best once you know the page brings steady work.</p></div>
+        <div class="card"><h3>Pay per lead</h3><p>Pay only for qualified leads delivered to you. A good way to start and see the volume for yourself before switching to monthly.</p></div>
+      </div>
+      <p class="muted" style="margin-top:1rem">Pricing depends on the trade and market. We'll quote it after reviewing your details.</p>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="container narrow">
+      <h2 class="section-title">Pages available now</h2>
+      <div class="card">
+        <ul class="checks">
+          {markets.map((m) => <li><strong>{m.trade}, {m.area}</strong>: {m.status}. <a href={m.url} target="_blank" rel="noopener">See the page</a></li>)}
+        </ul>
+        <p style="margin-top:1rem">Don't see your trade or town? Tell us below. We build new pages where there's a business ready to take the leads.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="apply">
+    <div class="container narrow">
+      <h2 class="section-title">Tell us about your business</h2>
+      <p class="muted" style="margin-bottom:1.5rem">Takes about five minutes. We'll review it and call you to confirm your market and pricing.</p>
+      <form class="lead-form" action={SITE.formAction} method="POST">
+        <input type="hidden" name="form_type" value="lead_page_rental" />
+        <input type="hidden" name="_subject" value="New lead page rental inquiry" />
+        <input type="hidden" name="_next" value={SITE.url + '/thanks'} />
+        <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+        <fieldset class="intake">
+          <legend>Your business</legend>
+          <div class="form-row">
+            <div class="form-group"><label for="company">Business name</label><input id="company" name="company" required autocomplete="organization" /></div>
+            <div class="form-group"><label for="name">Your name</label><input id="name" name="name" required autocomplete="name" /></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label for="phone">Mobile phone</label><input id="phone" type="tel" name="phone" required autocomplete="tel" /></div>
+            <div class="form-group"><label for="email">Email</label><input id="email" type="email" name="email" required autocomplete="email" /></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label for="website">Website or Google Business Profile</label><input id="website" name="website" placeholder="Optional" /></div>
+            <div class="form-group"><label for="years">Years in business</label><input id="years" name="years_in_business" inputmode="numeric" placeholder="Optional" /></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="intake">
+          <legend>Your trade and area</legend>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="trade">Trade</label>
+              <select id="trade" name="trade" required>
+                <option value="">Choose one</option>
+                <option>Junk removal</option><option>Plumbing</option><option>HVAC</option><option>Electrical</option>
+                <option>Roofing</option><option>Pest control</option><option>Cleaning</option><option>Landscaping</option>
+                <option>Moving</option><option>Painting</option><option>Other</option>
+              </select>
+            </div>
+            <div class="form-group"><label for="area">Towns or ZIP codes you serve</label><input id="area" name="service_area" required placeholder="e.g. Silver Spring, Wheaton, 20910" /></div>
+          </div>
+          <div class="form-group"><label for="services">Services you want leads for</label>
+            <textarea id="services" name="services" placeholder="e.g. furniture and appliance removal, estate cleanouts. Anything you don't take?"></textarea></div>
+          <div class="form-row">
+            <div class="form-group"><label for="capacity">Jobs you can take per week</label>
+              <select id="capacity" name="weekly_capacity"><option value="">Not sure</option><option>Under 5</option><option>5 to 15</option><option>15 to 30</option><option>Over 30</option></select></div>
+            <div class="form-group"><label for="hours">Hours you answer calls</label><input id="hours" name="hours" placeholder="e.g. Mon–Sat 7am–7pm" /></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="intake">
+          <legend>How you want leads</legend>
+          <div class="form-row">
+            <div class="form-group"><label for="transfer">Number to transfer live calls to</label><input id="transfer" type="tel" name="transfer_number" placeholder="If different from your mobile" /></div>
+            <div class="form-group">
+              <label for="delivery">Also send each lead by</label>
+              <select id="delivery" name="lead_delivery"><option>Text</option><option>Email</option><option>Text and email</option></select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="plan">Payment preference</label>
+            <select id="plan" name="payment_preference"><option>Not sure yet</option><option>Monthly rental</option><option>Pay per lead</option></select>
+          </div>
+        </fieldset>
+
+        <fieldset class="intake">
+          <legend>What the page can say about you</legend>
+          <p class="muted" style="font-size:.9rem;margin-bottom:1rem">We only publish claims you can back up. Leave these blank if they don't apply.</p>
+          <div class="form-row">
+            <div class="form-group"><label for="license">License number and state</label><input id="license" name="license" placeholder="If your trade is licensed" /></div>
+            <div class="form-group">
+              <label for="insured">Insured?</label>
+              <select id="insured" name="insured"><option value="">Choose one</option><option>Yes, general liability</option><option>Yes, liability and workers' comp</option><option>No</option></select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="estimates">Free estimates?</label>
+              <select id="estimates" name="free_estimates"><option value="">Choose one</option><option>Yes</option><option>No</option><option>Depends on the job</option></select>
+            </div>
+            <div class="form-group">
+              <label for="sameday">Same-day service?</label>
+              <select id="sameday" name="same_day"><option value="">Choose one</option><option>Often</option><option>Sometimes</option><option>Rarely</option></select>
+            </div>
+          </div>
+          <div class="form-group"><label for="notes">Anything else we should know?</label>
+            <textarea id="notes" name="message" placeholder="Pricing minimums, areas to avoid, busy seasons…"></textarea></div>
+        </fieldset>
+
+        <label class="consent">
+          <input type="checkbox" name="sms_consent" value="yes" />
+          <span>Text me about this inquiry. I agree to receive SMS messages from {SITE.name} at the number above about my inquiry. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of service. See our <a href="/sms-terms">SMS Terms</a> and <a href="/privacy">Privacy Policy</a>.</span>
+        </label>
+        <button type="submit" class="btn-primary form-submit">Send my details</button>
+        <p class="form-note">We never share your information. Questions? Call or text Neo at <a href={`tel:${SITE.phoneTel}`}>{SITE.phone}</a>.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="container narrow faq">
+      <h2 class="section-title">Questions</h2>
+      <details><summary>Who owns the page?</summary><p>Brightview does. You rent the leads it produces for your trade and area. That's why there's nothing to build, host or maintain on your side.</p></details>
+      <details><summary>Is the page exclusive to me?</summary><p>Yes. We rent each page to one business per trade per area.</p></details>
+      <details><summary>What does Neo say to callers?</summary><p>Neo answers in the page's name, collects the job details (what, where, when and how to reach them), and passes the lead to you. It never quotes your prices or makes promises on your behalf unless you give it the details to share.</p></details>
+      <details><summary>Will the page show my reviews or license?</summary><p>Only what you provide and we can verify. We don't publish ratings, licenses or guarantees that aren't yours.</p></details>
+      <details><summary>Is there a contract?</summary><p>We'll walk you through the terms when we call, including how to change payment options or stop.</p></details>
+    </div>
+  </section>
+</Base>
