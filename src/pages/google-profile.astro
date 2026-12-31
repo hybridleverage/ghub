@@ -4,7 +4,7 @@ import Icon from '../components/Icon.astro';
 import { SITE } from '../consts';
 
 // Stripe Payment Link for $397 setup + $197/month. Leave empty to hide the checkout button.
-const CHECKOUT_URL = '';
+const CHECKOUT_URL = 'https://buy.stripe.com/fZuaEX6loab0aMb7k79R602';
 
 const monthly = [
   ['send', 'A fresh Google post every week', 'Offers, seasonal tips and recent jobs, written for your business and your town. Profiles that post regularly look open and active to Google and to customers.'],
@@ -21,6 +21,12 @@ const setup = [
 ];
 ---
 <Base title="Google Profile Care" description="Done-for-you Google Business Profile management for local businesses: weekly posts, every review answered, hours kept current and a monthly report. $197 a month plus a one-time $397 setup. No long contract.">
+  <div id="started-note" hidden style="max-width:640px;margin:1.2rem auto 0;padding:1rem 1.2rem;border-radius:12px;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.4);text-align:center">
+    <strong>You're all set. Thank you!</strong> We'll text or call you within one business day to get access to your Google profile and start the setup.
+  </div>
+  <script is:inline>
+    try { if (new URLSearchParams(location.search).get('started') === '1') document.getElementById('started-note').hidden = false; } catch (e) {}
+  </script>
   <div class="page-head">
     <div class="badge"><span class="dot"></span>Google Profile Care</div>
     <h1>Your Google profile, kept busy and up to date</h1>
