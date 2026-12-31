@@ -1,0 +1,175 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { SITE } from '../consts';
+
+// Stripe Payment Link for $397 setup + $197/month. Leave empty to hide the checkout button.
+const CHECKOUT_URL = 'https://buy.stripe.com/cNi5kD9xAgzoaMbbAn9R603';
+
+const monthly = [
+  ['send', 'A fresh Google post every week', 'Offers, seasonal tips and recent jobs, written for your business and your town. Profiles that post regularly look open and active to Google and to customers.'],
+  ['star', 'Every review answered within a day', 'Thank-you replies to good reviews. Bad reviews come to you first, with a calm, professional reply ready for you to approve.'],
+  ['calendar', 'Hours and details kept right', 'Holiday hours, services, service area and new photos updated, so customers never drive to a closed door or call about something you don’t do.'],
+  ['chart', 'A one-page report each month', 'How many people found your profile, how many called, asked for directions or visited your website, and how that compares to last month.'],
+];
+
+const setup = [
+  'Categories, services and service area set up the way Google reads them',
+  'A business description written for the searches your customers make',
+  'Photos organized, Q&A section seeded with real questions customers ask',
+  'Hours, holiday hours, booking and website links checked and fixed',
+];
+---
+<Base title="Google Profile Care" description="Done-for-you Google Business Profile management for local businesses: weekly posts, every review answered, hours kept current and a monthly report. $197 a month plus a one-time $397 setup. No long contract.">
+  <div id="started-note" hidden style="max-width:640px;margin:1.2rem auto 0;padding:1rem 1.2rem;border-radius:12px;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.4);text-align:center">
+    <strong>You're all set. Thank you!</strong> We'll text or call you within one business day to get access to your Google profile and start the setup.
+  </div>
+  <script is:inline>
+    try { if (new URLSearchParams(location.search).get('started') === '1') document.getElementById('started-note').hidden = false; } catch (e) {}
+  </script>
+  <div class="page-head">
+    <div class="badge"><span class="dot"></span>Google Profile Care</div>
+    <h1>Your Google profile, kept busy and up to date</h1>
+    <p>For most local businesses, the Google profile is the first thing a customer sees, before the website and before the phone call. We keep yours active, answer every review and send you a simple report, so you can get back to the work.</p>
+    <div style="display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin-top:1.6rem">
+      {CHECKOUT_URL && <a href={CHECKOUT_URL} class="btn-primary">Start for $397 + $197/month</a>}
+      <a href="#check" class={CHECKOUT_URL ? 'btn-secondary' : 'btn-primary'}>Get a free profile check</a>
+    </div>
+  </div>
+
+  <section style="padding-top:1rem">
+    <div class="container">
+      <h2 class="section-title center">What we do every month</h2>
+      <div class="grid-2">
+        {monthly.map(([icon, t, p]) => (
+          <div class="card"><div class="icon-tile"><Icon name={icon} /></div><h3>{t}</h3><p>{p}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="container narrow">
+      <h2 class="section-title">The one-time setup</h2>
+      <p class="muted" style="margin-bottom:1.2rem;font-size:1rem">Before the monthly work starts, we clean up the whole profile.</p>
+      <ul class="checks">{setup.map((s) => <li>{s}</li>)}</ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="container narrow">
+      <h2 class="section-title center">Simple pricing</h2>
+      <div class="plans" style="grid-template-columns:1fr;max-width:460px;margin:0 auto">
+        <div class="plan featured">
+          <span class="ribbon">No long contract</span>
+          <h3>Google Profile Care</h3>
+          <p class="for">One business location.</p>
+          <p style="font-size:2.4rem;font-weight:900;letter-spacing:-1px;line-height:1">$197<span style="font-size:1rem;font-weight:600;color:var(--gray)"> / month</span></p>
+          <p class="muted" style="margin:.4rem 0 1.2rem">plus a one-time $397 setup</p>
+          <ul class="checks">
+            <li>Profile clean-up and setup</li>
+            <li>A Google post every week</li>
+            <li>Every review answered within a day</li>
+            <li>Hours, services and photos kept current</li>
+            <li>Monthly report in plain English</li>
+            <li>You approve anything before it goes public, if you want to</li>
+          </ul>
+          {CHECKOUT_URL
+            ? <a href={CHECKOUT_URL} class="btn-primary">Start now</a>
+            : <a href="#check" class="btn-primary">Get a free profile check</a>}
+        </div>
+      </div>
+      <p class="muted center" style="margin-top:1.2rem">Already on a Neo plan? Google Profile Care adds to Front Desk and Front Desk + Booking, and it’s included in Full Operations. <a href="/plans">See plans</a></p>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="container narrow">
+      <h2 class="section-title">How it works</h2>
+      <ol class="steps-list">
+        <li><strong>Free profile check.</strong> Send us your business name below. We look at your profile and tell you what’s missing, at no cost.</li>
+        <li><strong>Give us access.</strong> You add Brightview as a manager on your Google profile. You stay the owner, and you can remove us any time.</li>
+        <li><strong>We clean it up.</strong> The one-time setup, usually done within a week.</li>
+        <li><strong>We keep it busy.</strong> Weekly posts, review replies and updates, with a report every month.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="check">
+    <div class="container narrow">
+      <h2 class="section-title">Get a free profile check</h2>
+      <p class="muted" style="margin-bottom:1.5rem">Tell us where to find your profile. We’ll review it and call or text you with what we’d fix first.</p>
+      <form id="check-form" class="lead-form" action={SITE.formAction} method="POST">
+        <input type="hidden" name="form_type" value="google_profile_check" />
+        <input type="hidden" name="_subject" value="New Google Profile Care request" />
+        <input type="hidden" name="_next" value={SITE.url + '/thanks'} />
+        <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <div class="form-row">
+          <div class="form-group"><label for="company">Business name</label><input id="company" name="company" required autocomplete="organization" /></div>
+          <div class="form-group"><label for="name">Your name</label><input id="name" name="name" required autocomplete="name" /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label for="phone">Mobile phone</label><input id="phone" type="tel" name="phone" required autocomplete="tel" /></div>
+          <div class="form-group"><label for="email">Email</label><input id="email" type="email" name="email" required autocomplete="email" /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label for="trade">Type of business</label><input id="trade" name="trade" required placeholder="e.g. plumber, salon, law office" /></div>
+          <div class="form-group"><label for="area">City or town</label><input id="area" name="service_area" required placeholder="e.g. Silver Spring, MD" /></div>
+        </div>
+        <div class="form-group"><label for="website">Link to your Google profile or website</label><input id="website" name="website" placeholder="Optional. We can find it by name." /></div>
+        <div class="form-group"><label for="notes">Anything you want us to look at?</label>
+          <textarea id="notes" name="message" placeholder="Optional. e.g. a bad review, wrong hours, not showing up in searches"></textarea></div>
+        <label class="consent">
+          <input type="checkbox" name="sms_consent" value="yes" />
+          <span>Text me about this request. I agree to receive SMS messages from {SITE.name} at the number above about my request. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of service. See our <a href="/sms-terms">SMS Terms</a> and <a href="/privacy">Privacy Policy</a>.</span>
+        </label>
+        <button type="submit" class="btn-primary form-submit">Send for my free check</button>
+        <p class="form-note">We never share your information. Questions? Call or text Neo at <a href={`tel:${SITE.phoneTel}`}>{SITE.phone}</a>.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="container narrow faq">
+      <h2 class="section-title">Questions</h2>
+      <details><summary>Do I keep ownership of my profile?</summary><p>Yes. You add Brightview as a manager. You stay the owner and can remove us at any time.</p></details>
+      <details><summary>Can you guarantee I’ll rank first on Google?</summary><p>No one honestly can. Google decides rankings. What we do is keep your profile complete, active and well reviewed, which is what Google and customers look for. Your monthly report shows how it’s working.</p></details>
+      <details><summary>Will you post or reply without asking me?</summary><p>That’s your choice. You can approve every post and reply before it goes out, or let us handle the routine ones and only check the bad reviews.</p></details>
+      <details><summary>Do you write fake reviews?</summary><p>Never. Fake reviews break Google’s rules and can get a profile suspended. We help you ask real customers for reviews and answer every one.</p></details>
+      <details><summary>Is there a contract?</summary><p>No long contract. The setup is paid once, then it’s month to month. Cancel any time before your next billing date.</p></details>
+      <details><summary>What if I have more than one location?</summary><p>Each location is its own profile. Tell us how many you have in the form and we’ll quote it.</p></details>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var f = document.getElementById('check-form');
+      if (!f || !window.fetch) return;
+      var sending = false;
+      f.addEventListener('submit', function (ev) {
+        if (sending) return;
+        ev.preventDefault();
+        if (!f.reportValidity()) return;
+        var fd = new FormData(f), d = {};
+        fd.forEach(function (v, k) { d[k] = typeof v === 'string' ? v.trim() : ''; });
+        var parts = (d.name || '').split(/\s+/);
+        var q = new URLSearchParams(location.search);
+        var body = {
+          site: 'brightview-intake', first: parts.shift() || '', last: parts.join(' '),
+          phone: d.phone, email: d.email, company: d._gotcha || '', business: d.company,
+          website: d.website, trade: 'Google Profile Care: ' + d.trade, service_area: d.service_area,
+          payment_preference: 'Google Profile Care ($197/mo + $397 setup)', message: d.message,
+          consent: d.sms_consent === 'yes',
+          source: { utm_source: q.get('utm_source') || '', utm_medium: q.get('utm_medium') || '',
+                    utm_campaign: q.get('utm_campaign') || '', gclid: q.get('gclid') || '',
+                    referrer: document.referrer || '', landing: location.href }
+        };
+        var btn = f.querySelector('button[type=submit]');
+        if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
+        fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+          .then(function (r) { if (!r.ok) throw new Error(r.status); location.href = '/thanks'; })
+          .catch(function () { sending = true; f.submit(); });
+      });
+    })();
+  </script>
+</Base>
